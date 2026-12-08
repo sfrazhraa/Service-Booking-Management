@@ -1,91 +1,65 @@
-# Service-Booking-Management
-Website bengkel motor premium yang memudahkan pelanggan melakukan pemesanan servis secara online. Dilengkapi informasi layanan, pemilihan jadwal, pencatatan data pelanggan dan kendaraan, estimasi biaya, pemantauan status servis, serta riwayat servis. Dikembangkan menggunakan HTML, CSS, JavaScript, dan Bootstrap 5.
+# VELTRON MOTORS — Premium Motorcycle Service Booking Website
 
-# VELTRON MOTORS
+**PRECISION IN EVERY MOTION**
 
-**Service Booking Management — Bengkel Motor Premium**
+Proyek UAS Pemrograman Web 1 — Program Studi Sistem Informasi, Universitas Pamulang Kampus Serang.
+Tema: *Service Booking Management* (studi kasus bengkel motor premium).
 
-VELTRON MOTORS merupakan website bengkel motor premium yang dirancang untuk memudahkan pelanggan dalam memperoleh informasi layanan dan melakukan pemesanan servis secara online. Website ini menyediakan berbagai fitur untuk membantu pelanggan mengelola pemesanan dan data kendaraan serta memperoleh informasi servis dengan lebih mudah dan terstruktur.
+> **Penting:** ini website **simulasi front-end**. Tidak ada server, database, atau sistem bengkel sungguhan.
+> Semua data (akun, booking, ulasan) tersimpan di **LocalStorage browser** pada perangkat yang sama.
+> Informasi kontak di bagian Kontak adalah **contoh simulasi**, bukan bisnis nyata.
 
-## ✨ Fitur Utama
+## Cara menjalankan
+1. Ekstrak ZIP, buka folder `VELTRON-MOTORS`.
+2. Klik dua kali `index.html` (atau buka dengan Live Server di VS Code). Tidak perlu instalasi.
+3. Butuh internet untuk memuat jQuery dan Bootstrap dari CDN (lihat bagian Teknologi).
 
-- **Home:** Menampilkan halaman utama, informasi bengkel, dan pengenalan layanan.
-- **Informasi Layanan:** Menampilkan pilihan layanan servis beserta informasi dan estimasi biayanya.
-- **Service Booking:** Memungkinkan pelanggan melakukan pemesanan servis dengan mengisi data diri, kendaraan, jenis layanan, dan jadwal kunjungan.
-- **Validasi Formulir:** Memeriksa kelengkapan data sebelum pemesanan dikirim.
-- **Estimasi Biaya Otomatis:** Menampilkan perkiraan biaya berdasarkan layanan yang dipilih.
-- **Garage:** Menampilkan dan mengelola informasi kendaraan.
-- **Riwayat dan Status Servis:** Menyediakan informasi terkait pemesanan dan perkembangan servis kendaraan.
+**Akun demo admin:** `admin@veltron.test` / `Admin@123`
+Akun pelanggan dibuat sendiri lewat halaman Register (role selalu *customer*).
 
-## 🛠️ Teknologi yang Digunakan
-
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-- LocalStorage
-
-## 📂 Struktur Proyek
-
-```text
-UAS_Web_Service_Motor/
-│
-├── assets/
-│   ├── images/
-│   │   ├── hero-motor.jpg
-│   │   └── workshop.jpg
-│   │
-│   └── logo/
-│       ├── logo-emblem.png
-│       └── logo-primary.png
-│
-├── css/
-│   └── style.css
-│
+## Struktur folder
+```
+VELTRON-MOTORS/
+├── index.html      Home: brand, layanan unggulan, Kontak & Lokasi, CTA booking
+├── booking.html    Form booking + estimasi biaya + konfirmasi
+├── garage.html     Riwayat booking, pencarian, status servis, ulasan, link invoice
+├── login.html      Login pelanggan / admin
+├── register.html   Registrasi pelanggan
+├── admin.html      Dashboard admin: booking, invoice, ulasan, layanan
+├── invoice.html    Invoice digital (bisa dicetak) -> invoice.html?id=<ID booking>
+├── css/style.css   Seluruh gaya (16 bagian bernomor)
 ├── js/
-│   ├── booking.js
-│   ├── garage.js
-│   └── main.js
-│
-├── index.html
-├── booking.html
-├── garage.html
-└── README.md
+│   ├── main.js     Fungsi bersama: data layanan, LocalStorage, sesi, akses, ulasan, notifikasi
+│   ├── booking.js  Validasi form, estimasi, simpan booking
+│   ├── garage.js   Daftar booking, pencarian, jQuery slideToggle, ulasan
+│   ├── auth.js     Login & Register
+│   ├── admin.js    Dashboard admin
+│   └── invoice.js  Tampilan & cetak invoice
+└── assets/
+    ├── logo/       <- letakkan logo-primary.png dan logo-emblem.png di sini
+    └── images/     <- letakkan hero-motor.jpg dan workshop.jpg di sini
 ```
 
-## 🚀 Cara Menjalankan Website
+## Fitur
+- Katalog layanan + estimasi biaya otomatis; booking disimpan di LocalStorage.
+- Validasi form (nama, telepon, motor, plat, tahun, tanggal, jam, catatan).
+- Garage: riwayat, pencarian (nama motor / nomor polisi), detail (jQuery `slideToggle`), timeline status.
+- Alur status: Waiting for Inspection → Under Inspection → In Progress → Quality Control → Completed (+ Cancelled oleh admin).
+- Login/Register (hash SHA-256 + salt, simulasi), hak akses admin vs pelanggan.
+- Admin: kelola status booking (pencarian + filter status), status pembayaran invoice (filter pembayaran), daftar ulasan, harga layanan.
+- Invoice digital per booking, cetak lewat browser (`window.print()`), nomor `INV-<tahun>-<nnnn>`.
+- Rating 1–5 + komentar, hanya untuk booking **Completed** milik sendiri, satu ulasan per booking.
+- Kontak & Lokasi (data contoh simulasi), tautan Google Maps ke pencarian Kota Serang.
 
-1. Clone atau unduh repository ini.
-2. Ekstrak folder proyek jika diunduh dalam format ZIP.
-3. Buka folder proyek menggunakan Visual Studio Code.
-4. Jalankan file `index.html` menggunakan browser atau ekstensi Live Server.
-5. Website siap digunakan.
+## Teknologi
+HTML5 semantik, CSS3 responsif, JavaScript murni (DOM, EventListener, function, kondisi, looping, object),
+jQuery 3.7.1 (CDN, halaman Garage), LocalStorage.
+Bootstrap 5.3.3 (CDN) **hanya** dipakai di halaman Login, Register, dan Admin.
 
-## 📸 Dokumentasi Website
-
-### 1. Home
-![Home](screenshots/01-home.png)
-
-### 2. Layanan
-![Layanan](screenshots/02-service.png)
-
-### 3. Booking
-![Booking](screenshots/03-booking.png)
-
-### 4. Booking Berhasil
-![Booking Berhasil](screenshots/03-booking-success.png)
-
-### 5. Garage
-![Garage](screenshots/04-garage.png)
-
-## 🎓 Informasi Proyek
-
-- **Nama Proyek:** VELTRON MOTORS
-- **Jenis Proyek:** Website Bengkel Motor Premium
-- **Mata Kuliah:** Pemrograman Web 1
-- **Jenis Tugas:** Ujian Akhir Semester (UAS)
-- **Framework:** Bootstrap 5
-
----
-
-Dikembangkan sebagai proyek Ujian Akhir Semester mata kuliah Pemrograman Web 1.
+## Batasan yang perlu diketahui
+- Login hanya simulasi di browser; bukan keamanan sungguhan. Siapa pun yang membuka DevTools bisa mengubah data.
+- Data tidak berpindah antar browser/perangkat dan hilang jika data situs dihapus.
+- Pembayaran tidak ada; status pembayaran diatur manual oleh admin.
+- Status servis disimulasikan secara lokal, tidak terhubung dengan bengkel sungguhan.
+- File gambar (logo, foto hero, foto bengkel) belum disertakan; halaman menampilkan teks alt sampai file diletakkan di `assets/`.
+- Jam, nomor telepon, WhatsApp, dan email di bagian Kontak hanya contoh.
