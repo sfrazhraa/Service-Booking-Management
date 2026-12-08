@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar akun pelanggan VELTRON MOTORS untuk menyimpan booking dan memantau status servis.">
+  <title>Register | VELTRON MOTORS</title>
+  <link rel="icon" href="assets/logo/logo-emblem.png" type="image/png">
+  <!-- Bootstrap 5 hanya dipakai di halaman Login, Register, dan Admin. Dimuat SEBELUM style.css. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bs-page page-auth">
+
+  <!-- ========== NAVIGASI (sama di semua halaman; menu Login/Logout ditambahkan JavaScript) ========== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="VELTRON MOTORS - Kembali ke beranda">
+        <img src="assets/logo/logo-primary.png" alt="VELTRON MOTORS" class="brand-logo">
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="booking.html" class="nav-cta">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-9 col-lg-6 col-xl-5">
+
+            <p class="eyebrow">Akun</p>
+            <div class="card auth-card">
+              <div class="card-body">
+                <h1>Register</h1>
+                <p class="auth-lead">Buat akun pelanggan agar booking tersimpan di akun Anda.</p>
+
+                <!-- novalidate: pesan error ditangani sendiri oleh JavaScript (auth.js).
+                     Tidak ada pilihan role: akun dari halaman ini selalu "customer". -->
+                <form id="register-form" novalidate>
+                  <div class="mb-3">
+                    <label for="registerName" class="form-label">Nama lengkap</label>
+                    <input type="text" id="registerName" name="name" class="form-control"
+                           placeholder="Nama Anda" autocomplete="name"
+                           aria-describedby="registerName-error" required>
+                    <div class="invalid-feedback" id="registerName-error"></div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="registerEmail" class="form-label">Email</label>
+                    <input type="email" id="registerEmail" name="email" class="form-control"
+                           placeholder="nama@email.com" autocomplete="email"
+                           aria-describedby="registerEmail-error" required>
+                    <div class="invalid-feedback" id="registerEmail-error"></div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="registerPassword" class="form-label">Password</label>
+                    <input type="password" id="registerPassword" name="password" class="form-control"
+                           placeholder="Minimal 8 karakter, huruf dan angka" autocomplete="new-password"
+                           aria-describedby="registerPassword-error" required>
+                    <div class="invalid-feedback" id="registerPassword-error"></div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="registerConfirm" class="form-label">Ulangi password</label>
+                    <input type="password" id="registerConfirm" name="confirm" class="form-control"
+                           placeholder="Ketik ulang password" autocomplete="new-password"
+                           aria-describedby="registerConfirm-error" required>
+                    <div class="invalid-feedback" id="registerConfirm-error"></div>
+                  </div>
+
+                  <div id="register-alert" class="alert alert-danger" role="alert" hidden></div>
+
+                  <button type="submit" class="btn btn-primary btn-block">Buat Akun</button>
+                </form>
+
+                <p class="auth-switch">Sudah punya akun? <a href="login.html">Login</a></p>
+
+                <p class="sim-note">
+                  Akun disimpan di browser ini (LocalStorage) sebagai simulasi. Jangan memakai
+                  password asli yang Anda gunakan di tempat lain.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo/logo-emblem.png" alt="Emblem VELTRON MOTORS" class="footer-logo">
+        <p>Precision in Every Motion</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="index.html#kontak">Kontak</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note">
+        Website simulasi front-end untuk tugas UAS Pemrograman Web 1. Data tersimpan di
+        browser (LocalStorage) dan tidak terhubung dengan sistem bengkel atau server sungguhan.
+      </p>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> VELTRON MOTORS — Proyek UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

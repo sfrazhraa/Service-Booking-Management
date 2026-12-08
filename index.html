@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VELTRON MOTORS — bengkel spesialis motor premium. Pesan servis superbike, big bike, sport, cruiser, dan luxury touring secara online.">
+  <title>VELTRON MOTORS | Premium Motorcycle Specialist</title>
+  <link rel="icon" href="assets/logo/logo-emblem.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGASI (sama di semua halaman) ========== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="VELTRON MOTORS - Kembali ke beranda">
+        <img src="assets/logo/logo-primary.png" alt="Logo VELTRON MOTORS" class="brand-logo">
+        <span class="brand-name">VELTRON MOTORS</span>
+      </a>
+
+      <!-- Tombol hamburger: dipakai di layar kecil (diaktifkan oleh main.js) -->
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="booking.html" class="nav-cta">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO: foto motor besar + tagline + CTA ========== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <img src="assets/images/hero-motor.jpg" alt="Superbike premium di bengkel VELTRON MOTORS" class="hero-bg">
+      <div class="container hero-content">
+        <p class="eyebrow">Premium Motorcycle Specialist</p>
+        <h1 id="hero-title">Precision in Every Motion</h1>
+        <p class="hero-text">
+          Perawatan dan servis presisi untuk superbike, big bike, sport motorcycle,
+          cruiser, dan luxury touring.
+        </p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn btn-primary">Book a Service</a>
+          <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TENTANG BENGKEL ========== -->
+    <section class="about section" id="tentang" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <figure class="about-photo">
+          <img src="assets/images/workshop.jpg" alt="Mekanik VELTRON MOTORS menangani motor premium">
+        </figure>
+        <div class="about-text">
+          <p class="eyebrow">Tentang Kami</p>
+          <h2 id="about-title">Ketelitian teknis untuk motor yang Anda banggakan</h2>
+          <p>
+            VELTRON MOTORS adalah bengkel spesialis motor premium yang memadukan
+            layanan eksklusif, ketelitian teknis, dan fokus pada performa. Setiap motor
+            diperiksa dengan teliti sebelum dan sesudah pengerjaan.
+          </p>
+          <p class="brand-line">
+            Merek yang kami layani: Ducati, BMW Motorrad, Kawasaki, Yamaha, Honda,
+            Triumph, Harley-Davidson, dan KTM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== KATALOG LAYANAN ========== -->
+    <section class="services section" id="layanan" aria-labelledby="services-title">
+      <div class="container">
+        <p class="eyebrow">Layanan Unggulan</p>
+        <h2 id="services-title">Pilih perawatan untuk motor Anda</h2>
+        <p class="section-note">Harga adalah estimasi simulasi. Biaya akhir ditentukan setelah inspeksi.</p>
+
+        <!--
+          Daftar layanan dibuat oleh JavaScript (main.js) dari array SERVICES,
+          menggunakan looping. Struktur satu item yang akan dibuat (Tahap 4):
+
+          <article class="service-item">
+            <div class="service-info">
+              <h3>Complete Service</h3>
+              <p>Deskripsi singkat layanan.</p>
+            </div>
+            <p class="service-price">Rp 1.250.000</p>
+            <a href="booking.html?service=complete-service" class="btn btn-outline">Book</a>
+          </article>
+        -->
+        <div id="service-list" class="service-list">
+          <p class="placeholder-text">Memuat daftar layanan…</p>
+        </div>
+        <noscript><p class="placeholder-text">Aktifkan JavaScript untuk melihat daftar layanan.</p></noscript>
+      </div>
+    </section>
+
+    
+
+<!-- ========== CONTACT & LOCATION ========== -->
+<section class="contact section" id="kontak" aria-labelledby="contact-title">
+  <div class="container">
+
+    <div class="contact-heading">
+      <p class="eyebrow">CONTACT & LOCATION</p>
+      <h2 id="contact-title">Hubungi dan Kunjungi Kami</h2>
+      <p>Temukan informasi layanan dan hubungi tim VELTRON MOTORS.</p>
+    </div>
+
+    <div class="contact-layout">
+
+      <!-- KOLOM KIRI -->
+      <div class="contact-left">
+
+        <div class="contact-card">
+          <h3>Informasi Kontak</h3>
+
+          <div class="contact-detail">
+            <span class="contact-icon">⌖</span>
+            <div>
+              <small>Lokasi</small>
+              <strong>Jl. Jend. Sudirman No.1A, Sumurpecung, Kec. Serang, Kota Serang, Banten 42118</strong>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-icon">☎</span>
+            <div>
+              <small>WhatsApp</small>
+              <strong>083-822-477-489</strong>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-icon">◎</span>
+            <div>
+              <small>Instagram</small>
+              <strong>@ofc.veltron_motors</strong>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-icon">✉</span>
+            <div>
+              <small>Email</small>
+              <strong>info@veltron.test</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Jam Operasional</h3>
+          <div class="hours-list">
+            <div><span>Senin</span><strong>09.00 – 17.00</strong></div>
+            <div><span>Selasa</span><strong>09.00 – 17.00</strong></div>
+            <div><span>Rabu</span><strong>09.00 – 17.00</strong></div>
+            <div><span>Kamis</span><strong>09.00 – 17.00</strong></div>
+            <div><span>Jumat</span><strong>08.00 – 16.00</strong></div>
+            <div><span>Sabtu</span><strong>09.00 – 17.00</strong></div>
+            <div><span>Minggu</span><strong class="closed">Tutup</strong></div>
+          </div>
+          <small class="contact-note">Waktu Indonesia Barat (WIB)</small>
+        </div>
+
+      </div>
+
+      <!-- KOLOM KANAN: MAP -->
+      <div class="contact-card map-card">
+        <div class="map-heading">
+          <div>
+            <small>OUR LOCATION</small>
+            <h3>Temukan Lokasi Kami</h3>
+            <p>Jl. Jend. Sudirman No.1A, Sumurpecung, Kec. Serang, Kota Serang, Banten 42118</p>
+          </div>
+          <span class="map-pin">⌖</span>
+        </div>
+
+        <div class="map-preview">
+          <iframe
+            src="https://maps.google.com/maps?q=Kota%20Serang%2C%20Banten&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            title="Peta Kota Serang"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="map-footer">
+          <p>Lokasi ilustrasi untuk proyek VELTRON MOTORS.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Kota%20Serang%2C%20Banten"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-primary">
+            Buka Google Maps ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORM PESAN -->
+    <div class="contact-card contact-form-card">
+      <div class="form-intro">
+        <small>GET IN TOUCH</small>
+        <h3>Ada yang ingin ditanyakan?</h3>
+        <p>Isi formulir berikut untuk membuat pesan melalui aplikasi email.</p>
+
+        <a class="contact-wa"
+           href="https://wa.me/6283822477489?text=Halo%20VELTRON%20MOTORS%2C%20saya%20ingin%20bertanya."
+           target="_blank" rel="noopener noreferrer">
+          Atau hubungi melalui WhatsApp ↗
+        </a>
+      </div>
+
+      <form id="contact-form" class="contact-form">
+        <div class="form-row">
+          <div>
+            <label for="contact-name">Nama</label>
+            <input type="text" id="contact-name" required placeholder="Nama kamu">
+          </div>
+
+          <div>
+            <label for="contact-email">Alamat Email</label>
+            <input type="email" id="contact-email" required placeholder="nama@email.com">
+          </div>
+        </div>
+
+        <div>
+          <label for="contact-subject">Subjek</label>
+          <input type="text" id="contact-subject" required placeholder="Subjek pesan">
+        </div>
+
+        <div>
+          <label for="contact-message">Pesan</label>
+          <textarea id="contact-message" rows="5" required
+                    placeholder="Tuliskan pesan kamu di sini..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Buat Pesan Email ↗
+        </button>
+
+        <small class="contact-note">
+          Email tujuan info@veltron.test hanya digunakan sebagai simulasi.
+        </small>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== CUSTOMER REVIEWS ========== -->
+<section class="reviews section" id="customer-reviews">
+  <div class="container">
+    <p class="eyebrow">CUSTOMER EXPERIENCE</p>
+    <h2>Apa Kata Pelanggan?</h2>
+    <p class="section-desc">Pengalaman pelanggan bersama VELTRON MOTORS.</p>
+
+    <div id="contact-reviews-list">
+      <!-- Ulasan akan dimuat dari LocalStorage oleh JavaScript -->
+      <p class="review-empty">Memuat ulasan pelanggan...</p>
+    </div>
+  </div>
+</section>
+
+    <!-- ========== CTA PENUTUP ========== -->
+    <section class="cta-strip" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <h2 id="cta-title">Siap merawat motor Anda?</h2>
+        <a href="booking.html" class="btn btn-primary">Book a Service</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo/logo-emblem.png" alt="Emblem VELTRON MOTORS" class="footer-logo">
+        <p>Precision in Every Motion</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="index.html#kontak">Kontak</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note">
+        Website simulasi front-end untuk tugas UAS Pemrograman Web 1. Data tersimpan di
+        browser (LocalStorage) dan tidak terhubung dengan sistem bengkel atau server sungguhan.
+      </p>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> VELTRON MOTORS — Proyek UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

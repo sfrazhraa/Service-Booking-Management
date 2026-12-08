@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Invoice digital servis motor VELTRON MOTORS.">
+  <title>Invoice | VELTRON MOTORS</title>
+  <link rel="icon" href="assets/logo/logo-emblem.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-invoice">
+
+  <!-- ========== NAVIGASI (sama di semua halaman; menu Login/Logout ditambahkan JavaScript) ========== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="VELTRON MOTORS - Kembali ke beranda">
+        <img src="assets/logo/logo-primary.png" alt="VELTRON MOTORS" class="brand-logo">
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="booking.html" class="nav-cta">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <div class="container invoice-page">
+
+      <!-- Tombol (tidak ikut tercetak) -->
+      <div class="invoice-actions no-print">
+        <a href="garage.html" id="invoice-back" class="btn btn-outline">&larr; Kembali</a>
+        <button type="button" id="print-invoice" class="btn btn-primary" hidden>Cetak Invoice</button>
+      </div>
+
+      <!-- Isi invoice: diisi invoice.js dari data booking. Tersembunyi sampai akses diperiksa. -->
+      <article class="invoice" id="invoice" aria-labelledby="invoice-title" hidden>
+
+        <header class="invoice-head">
+          <div>
+            <p class="invoice-brand">VELTRON MOTORS</p>
+            <p class="invoice-tagline">Precision in Every Motion</p>
+          </div>
+          <div class="invoice-title-block">
+            <h1 id="invoice-title">Invoice</h1>
+            <p class="invoice-number" id="inv-number"></p>
+          </div>
+        </header>
+
+        <dl class="invoice-meta">
+          <div><dt>Tanggal invoice</dt><dd id="inv-date"></dd></div>
+          <div><dt>ID Booking</dt><dd id="inv-booking-id"></dd></div>
+          <div><dt>Status servis</dt><dd id="inv-service-status"></dd></div>
+          <div><dt>Status pembayaran</dt><dd><span class="payment-badge" id="inv-payment"></span></dd></div>
+          <div id="inv-paid-row" hidden><dt>Tanggal pembayaran</dt><dd id="inv-paid-date"></dd></div>
+        </dl>
+
+        <div class="invoice-parties">
+          <section aria-labelledby="inv-customer-title">
+            <h2 id="inv-customer-title">Ditagihkan kepada</h2>
+            <p class="party-main" id="inv-customer"></p>
+            <p class="party-sub" id="inv-phone"></p>
+          </section>
+          <section aria-labelledby="inv-vehicle-title">
+            <h2 id="inv-vehicle-title">Kendaraan</h2>
+            <p class="party-main" id="inv-vehicle"></p>
+            <p class="party-sub" id="inv-plate"></p>
+          </section>
+          <section aria-labelledby="inv-schedule-title">
+            <h2 id="inv-schedule-title">Jadwal servis</h2>
+            <p class="party-main" id="inv-schedule-date"></p>
+            <p class="party-sub" id="inv-schedule-time"></p>
+          </section>
+        </div>
+
+        <!-- Rincian biaya: satu baris layanan sesuai booking (harga saat dipesan) -->
+        <table class="invoice-table">
+          <caption class="visually-hidden">Rincian biaya</caption>
+          <thead>
+            <tr>
+              <th scope="col">Layanan</th>
+              <th scope="col" class="num">Biaya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="item-name" id="inv-item-name"></span><span class="item-sub">Biaya jasa servis</span></td>
+              <td class="num" id="inv-item-price"></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total biaya</th>
+              <td class="num" id="inv-total"></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="invoice-notes" id="inv-notes-box" hidden>
+          <h2>Catatan pelanggan</h2>
+          <p id="inv-notes"></p>
+        </div>
+
+        <p class="invoice-disclaimer">
+          Dokumen simulasi untuk tugas UAS Pemrograman Web 1. Nilai biaya mengikuti harga layanan saat
+          booking dibuat. Tidak ada pembayaran sungguhan atau integrasi payment gateway: status pembayaran
+          hanya diatur manual oleh admin di browser ini.
+        </p>
+      </article>
+
+      <!-- Tampil jika invoice tidak ada atau bukan milik akun ini (pesannya sengaja sama) -->
+      <div id="invoice-error" class="empty-state" hidden>
+        <h3>Invoice tidak tersedia</h3>
+        <p>Invoice tidak ditemukan atau Anda tidak memiliki akses ke invoice ini.</p>
+        <a href="garage.html" class="btn btn-primary">Ke Garage</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo/logo-emblem.png" alt="Emblem VELTRON MOTORS" class="footer-logo">
+        <p>Precision in Every Motion</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="index.html#kontak">Kontak</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note">
+        Website simulasi front-end untuk tugas UAS Pemrograman Web 1. Data tersimpan di
+        browser (LocalStorage) dan tidak terhubung dengan sistem bengkel atau server sungguhan.
+      </p>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> VELTRON MOTORS — Proyek UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/invoice.js"></script>
+</body>
+</html>

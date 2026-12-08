@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masuk ke akun VELTRON MOTORS sebagai pelanggan atau admin.">
+  <title>Login | VELTRON MOTORS</title>
+  <link rel="icon" href="assets/logo/logo-emblem.png" type="image/png">
+  <!-- Bootstrap 5 hanya dipakai di halaman Login, Register, dan Admin. Dimuat SEBELUM style.css. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bs-page page-auth">
+
+  <!-- ========== NAVIGASI (sama di semua halaman; menu Login/Logout ditambahkan JavaScript) ========== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="VELTRON MOTORS - Kembali ke beranda">
+        <img src="assets/logo/logo-primary.png" alt="VELTRON MOTORS" class="brand-logo">
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="booking.html" class="nav-cta">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-9 col-lg-6 col-xl-5">
+
+            <p class="eyebrow">Akun</p>
+            <div class="card auth-card">
+              <div class="card-body">
+                <h1>Login</h1>
+                <p class="auth-lead">Masuk sebagai pelanggan atau admin.</p>
+
+                <!-- novalidate: pesan error ditangani sendiri oleh JavaScript (auth.js) -->
+                <form id="login-form" novalidate>
+                  <div class="mb-3">
+                    <label for="loginEmail" class="form-label">Email</label>
+                    <input type="email" id="loginEmail" name="email" class="form-control"
+                           placeholder="nama@email.com" autocomplete="email"
+                           aria-describedby="loginEmail-error" required>
+                    <div class="invalid-feedback" id="loginEmail-error"></div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input type="password" id="loginPassword" name="password" class="form-control"
+                           placeholder="Password Anda" autocomplete="current-password"
+                           aria-describedby="loginPassword-error" required>
+                    <div class="invalid-feedback" id="loginPassword-error"></div>
+                  </div>
+
+                  <!-- Pesan jika email/password salah -->
+                  <div id="login-alert" class="alert alert-danger" role="alert" hidden></div>
+
+                  <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <p class="auth-switch">Belum punya akun? <a href="register.html">Daftar sebagai pelanggan</a></p>
+
+                <!-- Info untuk pengujian/presentasi. Hapus blok ini jika tidak diperlukan. -->
+                <p class="sim-note" id="demo-note">
+                  <strong>Akun demo admin:</strong><br>
+                  Email <code>admin@veltron.test</code> &middot; Password <code>Admin@123</code><br>
+                  Sistem login ini hanya simulasi di browser (LocalStorage), bukan keamanan sungguhan.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo/logo-emblem.png" alt="Emblem VELTRON MOTORS" class="footer-logo">
+        <p>Precision in Every Motion</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#layanan">Layanan</a></li>
+          <li><a href="index.html#kontak">Kontak</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="garage.html">Garage</a></li>
+        </ul>
+      </nav>
+      <p class="footer-note">
+        Website simulasi front-end untuk tugas UAS Pemrograman Web 1. Data tersimpan di
+        browser (LocalStorage) dan tidak terhubung dengan sistem bengkel atau server sungguhan.
+      </p>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> VELTRON MOTORS — Proyek UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
